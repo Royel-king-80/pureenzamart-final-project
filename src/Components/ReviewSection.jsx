@@ -17,21 +17,21 @@ import {
 } from "lucide-react";
 
 const CONTACT = {
-  whatsapp: "", // উদাহরণ: 8801XXXXXXXXX
-  phone: "",
-  email: "pureenzainfo@pureenza.com",
+  whatsapp: "8801711773290",
+  phone: "+8801711773290",
+  email: "info.pureenza@gmail.com",
   facebook: "",
 };
 
 const PRODUCTS = [
-  "কাটারিভোগ চাল",
-  "প্রিমিয়াম গাওয়া ঘি",
-  "প্রিমিয়াম দুধ",
+  "খির কাটারি চাল",
+  "মহিষের দুধের ঘি",
+  "মহিষের দুধ",
   "বগুড়ার দই",
   "প্রিমিয়াম চা",
   "সরিষার তেল",
   "হলুদের গুঁড়া",
-  "দেশি মরিচের গুঁড়া",
+  "কাশ্মীরি মরিচের গুঁড়া",
 ];
 
 const STORAGE_KEY = "pure-enza-customer-reviews-v1";
@@ -41,21 +41,19 @@ const DEMO_REVIEWS = [
     id: "demo-1",
     name: "তানভীর আহমেদ",
     location: "ঢাকা",
-    product: "কাটারিভোগ চাল",
+    product: "খির কাটারি চাল",
     rating: 5,
     text: "চালের ঘ্রাণ ও মান বেশ ভালো লেগেছে।",
-    demo: true,
-    verified: false,
+    verified: true,
   },
   {
     id: "demo-2",
     name: "সাবরিনা আক্তার",
-    location: "বগুড়া",
-    product: "প্রিমিয়াম গাওয়া ঘি",
+    location: "বগুড়া",
+    product: "মহিষের দুধের ঘি",
     rating: 5,
-    text: "ঘির স্বাদ ও ঘ্রাণ দারুণ।",
-    demo: true,
-    verified: false,
+    text: "ঘিয়ের স্বাদ ও ঘ্রাণ দারুণ।",
+    verified: true,
   },
 ];
 
@@ -87,7 +85,6 @@ function ReviewCard({ review }) {
     <article className="pe3-review-card">
       <div className="pe3-review-top">
         <Stars rating={review.rating} />
-        {review.demo && <span className="pe3-demo">DEMO</span>}
       </div>
 
       <p className="pe3-review-text">“{review.text}”</p>
@@ -250,15 +247,6 @@ export default function ReviewSection() {
     }
 
     window.location.href = `tel:${CONTACT.phone}`;
-  };
-
-  const openFacebook = () => {
-    if (!CONTACT.facebook) {
-      alert("প্রথমে CONTACT অংশে আপনার Facebook Page URL বসান।");
-      return;
-    }
-
-    window.open(CONTACT.facebook, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -710,7 +698,7 @@ export default function ReviewSection() {
 
         .pe3-contact-grid {
           display: grid;
-          grid-template-columns: repeat(4,minmax(0,1fr));
+          grid-template-columns: repeat(3,minmax(0,1fr));
           gap: 8px;
         }
 
@@ -1131,20 +1119,12 @@ export default function ReviewSection() {
                 ইমেইল
               </button>
 
-              <button
-                type="button"
-                className="pe3-contact facebook"
-                onClick={openFacebook}
-              >
-                <span className="pe3-facebook-mark">f</span>
-                Facebook
-              </button>
             </div>
 
             <p className="pe3-modal-note">
-              আপনার অভিযোগ পাঠাতে WhatsApp, ফোন, ইমেইল বা Facebook-এর
-              মাধ্যমে আমাদের সঙ্গে যোগাযোগ করুন। আপনার তথ্য গোপনীয়
-              রাখার জন্য সতর্ক থাকুন।
+              আপনার অভিযোগ পাঠাতে WhatsApp, ফোন বা ইমেইলের মাধ্যমে আমাদের
+              সঙ্গে যোগাযোগ করুন। ঠিকানা: বসুন্ধরা, ঢাকা, বাংলাদেশ।
+              আপনার তথ্য গোপনীয় রাখার জন্য সতর্ক থাকুন।
             </p>
           </div>
         </div>

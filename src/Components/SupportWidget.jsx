@@ -22,9 +22,9 @@ export default function SupportWidget() {
     <div className="fixed bottom-24 right-4 sm:right-6 z-[105]">
       {/* Support Popup Box */}
       {isOpen && (
-        <div className="mb-4 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
+        <div className="mb-4 w-80 sm:w-96 bg-[#fff8ea] rounded-3xl shadow-2xl border border-[#e3c783] overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
           {/* Header */}
-          <div className="bg-gradient-to-r from-emerald-900 to-emerald-700 p-5 text-white flex items-center justify-between">
+          <div className="bg-gradient-to-r from-[#103d29] to-[#18583b] p-5 text-white flex items-center justify-between border-b border-[#c9a04e]/40">
             <div className="flex items-center gap-2.5">
               <div className="p-2 bg-white/15 rounded-xl">
                 <HelpCircle className="w-5 h-5" />
@@ -64,10 +64,25 @@ export default function SupportWidget() {
               </a>
             </div>
 
+            <div className="rounded-xl border border-[#e9d8b5] bg-[#fffdf7] px-3 py-2.5 space-y-1.5">
+              <p className="text-[11px] font-bold text-[#103d29]">
+                বসুন্ধরা, ঢাকা, বাংলাদেশ
+              </p>
+              <a
+                href="mailto:info.pureenza@gmail.com"
+                className="block break-all text-[11px] font-semibold text-[#8a6420] hover:text-[#103d29]"
+              >
+                info.pureenza@gmail.com
+              </a>
+              <p className="text-[10px] font-medium text-[#8a795c]">
+                WhatsApp ও কল: +880 1711-773290
+              </p>
+            </div>
+
             <div className="relative flex py-1 items-center">
-              <div className="flex-grow border-t border-slate-100"></div>
-              <span className="flex-shrink mx-2 text-[11px] text-slate-400">অথবা সরাসরি মেসেজ দিন</span>
-              <div className="flex-grow border-t border-slate-100"></div>
+              <div className="flex-grow border-t border-[#eadbb6]"></div>
+              <span className="flex-shrink mx-2 text-[11px] text-[#a08a62]">অথবা সরাসরি মেসেজ দিন</span>
+              <div className="flex-grow border-t border-[#eadbb6]"></div>
             </div>
 
             {/* Direct SMS / Message Form */}
@@ -85,7 +100,7 @@ export default function SupportWidget() {
                   placeholder="আপনার মোবাইল নম্বর *"
                   value={smsData.phone}
                   onChange={(e) => setSmsData({ ...smsData, phone: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-emerald-700"
+                  className="w-full bg-[#fffdf7] border border-[#e3c783] rounded-xl px-3.5 py-2.5 text-xs text-[#173d2b] focus:outline-none focus:border-[#b58b3b]"
                 />
                 <textarea
                   required
@@ -93,7 +108,7 @@ export default function SupportWidget() {
                   placeholder="আপনার সমস্যা বা প্রশ্নটি বিস্তারিত লিখুন *"
                   value={smsData.message}
                   onChange={(e) => setSmsData({ ...smsData, message: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-emerald-700"
+                  className="w-full bg-[#fffdf7] border border-[#e3c783] rounded-xl px-3.5 py-2.5 text-xs text-[#173d2b] focus:outline-none focus:border-[#b58b3b]"
                 />
                 <button
                   type="submit"
@@ -111,11 +126,11 @@ export default function SupportWidget() {
       {/* Floating Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="ml-auto flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-3.5 rounded-full shadow-xl shadow-emerald-900/25 transition-transform hover:scale-105 cursor-pointer"
+        className="ml-auto flex items-center gap-2 bg-[#103d29] hover:bg-[#18583b] text-[#ffe9ad] font-bold px-4 py-3.5 rounded-full border border-[#c9a04e] shadow-xl shadow-emerald-900/25 transition-transform hover:scale-105 cursor-pointer"
       >
         <MessageCircle className="w-5 h-5" />
-        <span className="text-xs sm:text-sm">অভিযোগ করুন?</span>
-      </button> 
+        <span className="text-xs sm:text-sm">সাহায্য দরকার?</span>
+      </button>
     </div>
   );
 }

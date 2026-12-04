@@ -11,6 +11,8 @@ import {
   Droplets,
   Coffee,
   Flame,
+  Zap,
+  Heart,
 } from "lucide-react";
 
 /* =========================================
@@ -18,35 +20,32 @@ import {
 ========================================= */
 
 const IMAGE_PRODUCTS = [
-  { id: 1, name: "খির কাটারি চাল", category: "rice", image: "/card/singlerice3.jpg", weight: "১ কেজি" },
-  { id: 2, name: "মালাই নাজিশা চাল", category: "rice", image: "/card/singlerice2.jpg", weight: "১ কেজি" },
-  { id: 3, name: "খির গদম ২৯ চাল", category: "rice", image: "/card/singlerice.jpg", weight: "১ কেজি" },
-  { id: 4, name: "খির গদম ২৮ চাল", category: "rice", image: "/card/singlerice4.jpg", weight: "১ কেজি" },
-  { id: 5, name: "সরিষার তেল", category: "oil", image: "/card/cardoil.jpg", weight: "১ কেজি" },
-  { id: 6, name: "অলিভ অয়েল", category: "oil", image: "/card/oliveoil.jpg", weight: "১ কেজি" },
-  { id: 7, name: "কাশ্মীরি মরিচের গুঁড়া", category: "chili", image: "/card/singlechilli.jpg", weight: "৫০০ গ্রাম" },
-  { id: 8, name: "হলুদের গুঁড়া", category: "turmeric", image: "/card/singleturmeric.jpg", weight: "৫০০ গ্রাম" },
-  { id: 9, name: "মহিষের দুধের ঘি", category: "ghee", image: "/card/singleghee.jpg", weight: "১ লিটার" },
-  { id: 10, name: "মহিষের দুধ", category: "milk", image: "/card/bufalomilk.jpg", weight: "৫০০ মিলি" },
-  { id: 11, name: "বগুড়ার দই", category: "doi", image: "/card/singledoi.jpg", weight: "১ লিটার" },
-  { id: 12, name: "প্রিমিয়াম চা", category: "tea", image: "/card/singletea.jpg", weight: "১ লিটার" },
-  
+  { id: 1, name: "খির কাটারি চাল", category: "rice", image: "/card/singlerice3.jpg", weight: "১ কেজি", price: 150, originalPrice: 180 },
+  { id: 2, name: "মালাই নাজিশা চাল", category: "rice", image: "/card/singlerice2.jpg", weight: "১ কেজি", price: 135, originalPrice: 160 },
+  { id: 3, name: "খির গদম ২৯ চাল", category: "rice", image: "/card/singlerice.jpg", weight: "১ কেজি", price: 145, originalPrice: 175 },
+  { id: 4, name: "খির গদম ২৮ চাল", category: "rice", image: "/card/singlerice4.jpg", weight: "১ কেজি", price: 145, originalPrice: 175 },
+  { id: 5, name: "সরিষার তেল", category: "oil", image: "/card/cardoil.jpg", weight: "১ লিটার", price: 360, originalPrice: 420 },
+  { id: 6, name: "অলিভ অয়েল", category: "oil", image: "/card/oliveoil.jpg", weight: "১ লিটার", price: 1250, originalPrice: 1450 },
+  { id: 7, name: "কাশ্মীরি মরিচের গুঁড়া", category: "chili", image: "/card/singlechilli.jpg", weight: "৫০০ গ্রাম", price: 450, originalPrice: 500 },
+  { id: 8, name: "হলুদের গুঁড়া", category: "turmeric", image: "/card/singleturmeric.jpg", weight: "৫০০ গ্রাম", price: 280, originalPrice: 320 },
+  { id: 9, name: "মহিষের দুধের ঘি", category: "ghee", image: "/card/singleghee.jpg", weight: "১ লিটার", price: 1850, originalPrice: 2100 },
+  { id: 10, name: "মহিষের দুধ", category: "milk", image: "/card/bufalomilk.jpg", weight: "৫০০ মিলি", price: 120, originalPrice: 140 },
+  { id: 11, name: "বগুড়ার দই", category: "doi", image: "/card/singledoi.jpg", weight: "১ লিটার", price: 320, originalPrice: 360 },
+  { id: 12, name: "প্রিমিয়াম চা", category: "tea", image: "/card/singletea.jpg", weight: "৫০০ গ্রাম", price: 380, originalPrice: 430 },
 ];
 
 export const DUMMY_PRODUCTS = IMAGE_PRODUCTS.map((product) => ({
   ...product,
-  originalPrice: 0,
-  price: 0,
   rating: "4.8",
   reviewCount: 0,
   brand: "Pure Enza",
   origin: "বাংলাদেশ",
   images: [product.image],
-  description: `${product.name} - Pure Enza Natural Foods-এর পণ্য।`,
+  description: `${product.name} — Pure Enza Natural Foods-এর বাছাই করা খাঁটি পণ্য।`,
   features: [
-    "বাছাইকৃত উপাদান",
+    "বাছাইকৃত মানসম্মত উপাদান",
     "যত্নসহকারে প্যাকেজিং",
-    "গুণগত মান বজায় রাখার চেষ্টা",
+    "কোনো কৃত্রিম রং বা প্রিজারভেটিভ নেই",
   ],
   usageTable: [],
   storageTips: ["শুকনো ও পরিষ্কার স্থানে সংরক্ষণ করুন।"],
@@ -72,8 +71,21 @@ const CATEGORIES = [
    PRODUCT CARD
 ========================================= */
 
-function ProductCard({ product, onSelectProduct, onQuickAdd }) {
+function ProductCard({
+  product,
+  onSelectProduct,
+  onQuickAdd,
+  onBuyNow,
+  isWishlisted = false,
+  onToggleWishlist,
+}) {
   const [imageError, setImageError] = useState(false);
+  const savePercent =
+    product.originalPrice > product.price
+      ? Math.round(
+          ((product.originalPrice - product.price) / product.originalPrice) * 100
+        )
+      : 0;
 
   return (
     <article
@@ -101,6 +113,24 @@ function ProductCard({ product, onSelectProduct, onQuickAdd }) {
             <small>{product.image}</small>
           </div>
         )}
+
+        <button
+          type="button"
+          className={`pe-wish-btn${isWishlisted ? " active" : ""}`}
+          aria-label={
+            isWishlisted
+              ? "পছন্দের তালিকা থেকে সরান"
+              : "পছন্দের তালিকায় যোগ করুন"
+          }
+          aria-pressed={isWishlisted}
+          title={isWishlisted ? "পছন্দের তালিকায় আছে" : "পছন্দের তালিকায় যোগ করুন"}
+          onClick={(event) => {
+            event.stopPropagation();
+            onToggleWishlist?.(product);
+          }}
+        >
+          <Heart size={17} fill={isWishlisted ? "currentColor" : "none"} />
+        </button>
       </div>
 
       <div className="pe-product-info">
@@ -120,9 +150,12 @@ function ProductCard({ product, onSelectProduct, onQuickAdd }) {
         <div className="pe-product-price">
           {product.price > 0 ? (
             <>
-              <strong>৳{product.price}</strong>
+              <strong>৳{product.price.toLocaleString("en-US")}</strong>
               {product.originalPrice > product.price && (
-                <del>৳{product.originalPrice}</del>
+                <del>৳{product.originalPrice.toLocaleString("en-US")}</del>
+              )}
+              {savePercent > 0 && (
+                <span className="pe-save-badge">-{savePercent}%</span>
               )}
             </>
           ) : (
@@ -132,24 +165,31 @@ function ProductCard({ product, onSelectProduct, onQuickAdd }) {
           )}
         </div>
 
-        <button
-          type="button"
-          className="pe-order-button"
-          onClick={(event) => {
-            event.stopPropagation();
+        <div className="pe-card-actions">
+          <button
+            type="button"
+            className="pe-buy-button"
+            onClick={(event) => {
+              event.stopPropagation();
+              onBuyNow?.(product, 1);
+            }}
+          >
+            <Zap size={15} />
+            <span>এখনই কিনুন</span>
+          </button>
 
-            if (product.price > 0) {
+          <button
+            type="button"
+            className="pe-cart-button"
+            onClick={(event) => {
+              event.stopPropagation();
               onQuickAdd?.(product, 1);
-            } else {
-              onSelectProduct?.(product);
-            }
-          }}
-        >
-          <ShoppingBag size={16} />
-          <span>
-            {product.price > 0 ? "অর্ডার করুন" : "বিস্তারিত দেখুন"}
-          </span>
-        </button>
+            }}
+          >
+            <ShoppingBag size={15} />
+            <span>কার্টে যোগ করুন</span>
+          </button>
+        </div>
       </div>
     </article>
   );
@@ -161,11 +201,13 @@ function ProductCard({ product, onSelectProduct, onQuickAdd }) {
 
 export default function CardsSection({
   searchQuery = "",
-  setSearchQuery,
   selectedCategory = "all",
   setSelectedCategory,
   onSelectProduct,
   onQuickAdd,
+  onBuyNow,
+  wishlist = [],
+  onToggleWishlist,
 }) {
   const [localCategory, setLocalCategory] = useState("all");
 
@@ -355,6 +397,7 @@ export default function CardsSection({
         /* PRODUCT IMAGE */
 
         .pe-image-area {
+          position: relative;
           width: 100%;
           height: 270px;
           display: flex;
@@ -364,6 +407,38 @@ export default function CardsSection({
           background: transparent;
           border-radius: 0;
           overflow: hidden;
+        }
+
+        .pe-wish-btn {
+          position: absolute;
+          top: 8px;
+          right: 8px;
+          z-index: 3;
+          width: 36px;
+          height: 36px;
+          display: grid;
+          place-items: center;
+          border: 1px solid #d9bd83;
+          border-radius: 50%;
+          background: rgba(255, 253, 247, .94);
+          color: #a47d3b;
+          cursor: pointer;
+          box-shadow: 0 6px 14px -8px rgba(70, 46, 12, .55);
+          backdrop-filter: blur(4px);
+          transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+        }
+
+        .pe-wish-btn:hover {
+          border-color: #b58b3b;
+          color: #b51e16;
+          transform: scale(1.1);
+        }
+
+        .pe-wish-btn.active {
+          border-color: #b51e16;
+          background: linear-gradient(135deg, #c62a22, #9c1712);
+          color: #fff6df;
+          box-shadow: 0 8px 16px -8px rgba(181, 30, 22, .8);
         }
 
         .pe-product-image {
@@ -469,45 +544,73 @@ export default function CardsSection({
           font-weight: 600;
         }
 
-        /* GOLDEN DETAILS BUTTON */
+        /* PRICE + CARD ACTIONS */
 
-        .pe-order-button {
+        .pe-save-badge {
+          display: inline-flex;
+          align-items: center;
+          padding: 2px 7px;
+          border-radius: 999px;
+          background: #0f4a2e;
+          color: #ffe9ad;
+          font-size: 10px;
+          font-weight: 800;
+          letter-spacing: .2px;
+        }
+
+        .pe-card-actions {
+          display: grid;
+          gap: 6px;
+          margin-top: 9px;
+        }
+
+        .pe-buy-button,
+        .pe-cart-button {
           display: flex;
           align-items: center;
           justify-content: center;
-          gap: 7px;
+          gap: 6px;
           width: 100%;
-          min-height: 39px;
-          margin-top: 9px;
+          min-height: 38px;
           padding: 7px 5px;
-          border: 1px solid #bd9140;
           border-radius: 30px;
-          background: linear-gradient(
-            110deg,
-            #d4aa5a,
-            #f1d99c,
-            #d4aa5a
-          );
-          color: #513916;
           font-size: 12px;
-          font-weight: 700;
+          font-weight: 800;
           cursor: pointer;
-          box-shadow: 0 3px 9px rgba(151, 109, 42, .12);
           transition: .25s ease;
         }
 
-        .pe-order-button:hover {
-          background: linear-gradient(
-            110deg,
-            #b88732,
-            #d9b15f
-          );
-          color: #fffaf0;
-          border-color: #a7792d;
-          box-shadow: 0 5px 13px rgba(151, 109, 42, .20);
+        .pe-buy-button {
+          border: 1px solid #a7792d;
+          background: linear-gradient(110deg, #d4aa5a, #f1d99c, #d4aa5a);
+          color: #513916;
+          box-shadow: 0 3px 9px rgba(151, 109, 42, .16);
         }
 
-        .pe-order-button:active {
+        .pe-buy-button:hover {
+          background: linear-gradient(110deg, #b88732, #d9b15f);
+          color: #fffaf0;
+          border-color: #8f6420;
+          box-shadow: 0 6px 15px rgba(151, 109, 42, .24);
+          transform: translateY(-1px);
+        }
+
+        .pe-cart-button {
+          border: 1px solid #c49a4b;
+          background: #103d29;
+          color: #ffe9ad;
+          box-shadow: 0 3px 9px rgba(16, 61, 41, .16);
+        }
+
+        .pe-cart-button:hover {
+          background: #18583b;
+          border-color: #d7ac39;
+          color: #fff8e8;
+          transform: translateY(-1px);
+        }
+
+        .pe-buy-button:active,
+        .pe-cart-button:active {
           transform: scale(.98);
         }
 
@@ -610,11 +713,21 @@ export default function CardsSection({
             font-size: 9px;
           }
 
-          .pe-order-button {
-            min-height: 36px;
+          .pe-card-actions {
+            gap: 5px;
             margin-top: 7px;
-            font-size: 11px;
+          }
+
+          .pe-buy-button,
+          .pe-cart-button {
+            min-height: 34px;
+            font-size: 10.5px;
             gap: 4px;
+          }
+
+          .pe-save-badge {
+            font-size: 9px;
+            padding: 2px 5px;
           }
 
           .pe-category-list {
@@ -715,6 +828,9 @@ export default function CardsSection({
                 product={product}
                 onSelectProduct={onSelectProduct}
                 onQuickAdd={onQuickAdd}
+                onBuyNow={onBuyNow}
+                isWishlisted={wishlist.includes(product.id)}
+                onToggleWishlist={onToggleWishlist}
               />
             ))}
           </div>

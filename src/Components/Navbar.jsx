@@ -6,15 +6,14 @@ import {
   ArrowRight,
   Search,
   X,
-  UserRound,
-  Heart,
   ShoppingCart,
   Headset,
   Home,
   Grid2X2,
-  Info,
   Phone,
-  MapPin,
+  Star,
+  Heart,
+  UserRound,
 } from "lucide-react";
 
 // ==========================================
@@ -498,22 +497,24 @@ const CATEGORY_PHOTOS = {
 // MAIN NAVBAR
 // ==========================================
 
+const navItems = [
+  { name: "হোম", href: "#home", icon: Home },
+  { name: "দোকান", href: "#products", icon: Grid2X2 },
+  { name: "রিভিউ", href: "#reviews", icon: Star },
+  { name: "যোগাযোগ", href: "#contact", icon: Phone },
+];
+
 export default function Navbar({
   cartCount = 0,
   onOpenCart,
+  wishlistCount = 0,
+  onOpenWishlist,
+  onOpenAccount,
   searchQuery = "",
   setSearchQuery,
   selectedCategory = "all",
   setSelectedCategory,
 }) {
-  const navItems = [
-    { name: "Home", href: "#home", icon: Home },
-    { name: "Shop", href: "#products", icon: Grid2X2 },
-    { name: "About Us", href: "#about", icon: Info },
-    { name: "Contact", href: "#contact", icon: Phone },
-    { name: "Order Tracking", href: "#tracking", icon: MapPin },
-  ];
-
   const [suggestOpen, setSuggestOpen] = useState(false);
 
   // এখন কোন অংশে আছি — উপরের menu-তে সেটা হাইলাইট হয়
@@ -667,8 +668,8 @@ export default function Navbar({
                 <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#FFFDF7] bg-[#2E9B5F]" />
               </span>
               <span className="flex flex-col leading-[1.25]">
-                <span className="text-[12px] font-semibold text-[#A17B3B]">Support</span>
-                <span className="text-[13px] font-bold text-[#103D29] tabular-nums">+880 1700-123456</span>
+                <span className="text-[12px] font-semibold text-[#A17B3B]">সহায়তা</span>
+                <span className="text-[13px] font-bold text-[#103D29] tabular-nums">+880 1711-773290</span>
               </span>
             </a>
 
@@ -695,7 +696,7 @@ export default function Navbar({
                     onFocus={() => setSuggestOpen(true)}
                     onBlur={() => setTimeout(() => setSuggestOpen(false), 150)}
                     autoComplete="off"
-                    placeholder="Search products..."
+                    placeholder="পণ্য খুঁজুন..."
                     className="flex-1 min-w-0 outline-none bg-transparent px-2.5 py-1.5 text-[13px] sm:text-sm font-medium text-[#14261E] placeholder:text-[#A8956A]"
                   />
 
@@ -714,7 +715,7 @@ export default function Navbar({
                     type="submit"
                     className="shrink-0 rounded-full border border-[#E6C672] bg-gradient-to-r from-[#D3A645] via-[#B98A2C] to-[#98691D] px-4 sm:px-5 py-1.5 text-[11px] sm:text-xs font-bold tracking-wide text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_10px_-5px_rgba(120,80,15,0.7)] transition hover:brightness-110"
                   >
-                    Search
+                    খুঁজুন
                   </button>
                 </div>
               </div>
@@ -774,18 +775,36 @@ export default function Navbar({
             </form>
 
             <div className="flex items-center gap-2 sm:gap-3.5">
-              <button type="button" className="group hidden sm:flex flex-col items-center gap-0.5 text-[#103D29]">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E2CD9C] bg-gradient-to-b from-white to-[#F6EAD0] shadow-[0_5px_12px_-8px_rgba(120,85,25,0.6)] transition group-hover:-translate-y-0.5 group-hover:border-[#B58B3B]">
-                  <UserRound className="w-4 h-4" />
+              <button
+                type="button"
+                onClick={onOpenAccount}
+                className="group flex flex-col items-center gap-0.5 text-[#103D29]"
+                aria-label="আমার অ্যাকাউন্ট"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E2C47E] bg-gradient-to-b from-[#FFF8E3] to-[#F5E3B0] shadow-[0_5px_12px_-8px_rgba(120,85,25,0.6)] transition group-hover:-translate-y-0.5 group-hover:border-[#B58B3B]">
+                  <UserRound className="h-4 w-4 text-[#8A5A18]" />
                 </span>
-                <span className="text-[10px] font-semibold">Account</span>
+                <span className="hidden text-[10px] font-semibold sm:block">অ্যাকাউন্ট</span>
               </button>
 
-              <button type="button" className="group hidden sm:flex flex-col items-center gap-0.5 text-[#103D29]">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E2CD9C] bg-gradient-to-b from-white to-[#F6EAD0] shadow-[0_5px_12px_-8px_rgba(120,85,25,0.6)] transition group-hover:-translate-y-0.5 group-hover:border-[#B58B3B]">
-                  <Heart className="w-4 h-4" />
+              <button
+                type="button"
+                onClick={onOpenWishlist}
+                className="group relative flex flex-col items-center gap-0.5 text-[#103D29]"
+                aria-label="পছন্দের তালিকা"
+              >
+                <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-[#E2C47E] bg-gradient-to-b from-[#FFF8E3] to-[#F5E3B0] shadow-[0_5px_12px_-8px_rgba(120,85,25,0.6)] transition group-hover:-translate-y-0.5 group-hover:border-[#B58B3B]">
+                  <Heart className="h-4 w-4 text-[#8A5A18]" />
+                  {wishlistCount > 0 && (
+                    <span
+                      key={wishlistCount}
+                      className="absolute -top-1.5 -right-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full border-2 border-[#FFFDF7] bg-[#B51E16] px-1 text-[9px] font-bold text-white"
+                    >
+                      {wishlistCount}
+                    </span>
+                  )}
                 </span>
-                <span className="text-[10px] font-semibold">Wishlist</span>
+                <span className="hidden text-[10px] font-semibold sm:block">পছন্দের তালিকা</span>
               </button>
 
               <button type="button" onClick={onOpenCart} className="group relative flex flex-col items-center gap-0.5 text-[#103D29]">
@@ -798,7 +817,7 @@ export default function Navbar({
                     {cartCount}
                   </span>
                 </span>
-                <span className="text-[10px] font-semibold">Cart</span>
+                <span className="text-[10px] font-semibold">ব্যাগ</span>
               </button>
 
               <span className="hidden sm:block h-8 w-px bg-gradient-to-b from-transparent via-[#CDAE6A] to-transparent" />
@@ -957,7 +976,7 @@ export default function Navbar({
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-[100] bg-[#FBF8F0]/95 backdrop-blur-md border-t border-[#DCCBA8]/50 shadow-[0_-5px_20px_rgba(16,61,41,0.08)]">
         <div className="max-w-[1600px] mx-auto px-2 sm:px-5 py-2">
           <nav className="flex items-center justify-between gap-1 sm:gap-2 overflow-x-auto">
-            {navItems.map((item, index) => {
+            {navItems.map((item) => {
               const Icon = item.icon;
 
               return (

@@ -5,16 +5,15 @@ import "./App.css";
 import Navbar from "./Components/Navbar";
 import CartDrawer from "./Components/CartDrawer";
 import CheckoutModal from "./Components/CheckoutModal";
-import CardsSection from "./Components/CardsSection";
+import CardsSection, { DUMMY_PRODUCTS } from "./Components/CardsSection";
 import DetailsModal from "./Components/DetailsModal";
+import WishlistModal from "./Components/WishlistModal";
+import AccountModal from "./Components/AccountModal";
 import ReviewSection from "./Components/ReviewSection";
 import SupportWidget from "./Components/SupportWidget";
 import Footer from "./Components/Footer";
 
 import {
-  Truck,
-  RefreshCw,
-  Award,
   Sparkles,
   ChevronLeft,
   ChevronRight,
@@ -23,51 +22,7 @@ import {
   Leaf,
 } from "lucide-react";
 
-const WHATSAPP_NUMBER =  "8801711773290";
-
-const INITIAL_REVIEWS = {
-  1: [
-    {
-      id: "r1",
-      author: "তানভীর আহমেদ",
-      rating: 5,
-      comment: "চাল রান্নার পর দারুণ ঘ্রাণ আসে, দানাগুলো একদম ঝরঝরে থাকে।",
-      images: [],
-      date: "২ দিন আগে",
-    },
-  ],
-  2: [
-    {
-      id: "r2",
-      author: "নুসরাত জাহান",
-      rating: 5,
-      comment: "গাওয়া ঘিয়ের ঘ্রাণ অসাধারণ, একদম খাঁটি দানাদার ঘি।",
-      images: [],
-      date: "৩ দিন আগে",
-    },
-  ],
-};
-
-const FEATURES = [
-  {
-    id: "delivery",
-    icon: Truck,
-    title: "সুপারফাস্ট ডেলিভারি",
-    subtitle: "আমাদের সংগ্রহে মানসম্পন্ন ও খাঁটি দেশীয় পণ্য",
-  },
-  {
-    id: "organic",
-    icon: Award,
-    title: "১০০% অর্গানিক নিশ্চয়তা",
-    subtitle: "কোনো ক্ষতিকর রাসায়নিক ছাড়া, সম্পূর্ণ প্রাকৃতিক",
-  },
-  {
-    id: "return",
-    icon: RefreshCw,
-    title: "সহজ রিটার্ন সুবিধা",
-    subtitle: "পণ্য পছন্দ না হলে নির্ধারিত রিটার্ন",
-  },
-];
+const WHATSAPP_NUMBER = "8801711773290";
 
 /* Village House Illustration */
 function VillageHouseIllustration() {
@@ -372,11 +327,34 @@ function BrandPhotoBanner() {
 
 export default function App() {
   const [cartItems, setCartItems] = useState([]);
+  const [buyNowItems, setBuyNowItems] = useState(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [toast, setToast] = useState(null);
+  const [wishlist, setWishlist] = useState([]);
+  const [isWishlistOpen, setIsWishlistOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("peWishlist") || "[]");
+      if (Array.isArray(saved)) {
+        setWishlist(saved.filter((id) => typeof id === "number"));
+      }
+    } catch {
+      // ignore corrupt storage
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("peWishlist", JSON.stringify(wishlist));
+    } catch {
+      // storage unavailable — wishlist still works for this visit
+    }
+  }, [wishlist]);
 
   useEffect(() => {
     if (!toast) return;
@@ -384,7 +362,6 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [toast]);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [productReviews, setProductReviews] = useState(INITIAL_REVIEWS);
 
   const addItemToState = (product, qty = 1) => {
     const safeQty = Math.max(1, Number(qty || 1));
@@ -410,7 +387,7 @@ export default function App() {
   };
 
   const handleDirectOrder = (product, qty = 1) => {
-    addItemToState(product, qty);
+    setBuyNowItems([{ ...product, quantity: Math.max(1, Number(qty || 1)) }]);
     setSelectedProduct(null);
     setIsCheckoutOpen(true);
   };
@@ -446,21 +423,45 @@ export default function App() {
     setCartItems((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const toggleWishlist = (product) => {
+    const exists = wishlist.includes(product.id);
+
+    setWishlist((prev) =>
+      prev.includes(product.id)
+        ? prev.filter((id) => id !== product.id)
+        : [...prev, product.id]
+    );
+
+    setToast({
+      id: Date.now(),
+      text: exists
+        ? `${product.name} পছন্দের তালিকা থেকে সরানো হয়েছে`
+        : `${product.name} পছন্দের তালিকায় যোগ হয়েছে`,
+    });
+  };
+
+  const wishlistProducts = DUMMY_PRODUCTS.filter((product) =>
+    wishlist.includes(product.id)
+  );
+
   const handleProceedCheckout = () => {
+    setBuyNowItems(null);
     setIsCartOpen(false);
     setIsCheckoutOpen(true);
   };
 
   const handleOrderSuccess = () => {
-    setCartItems([]);
+    if (buyNowItems) {
+      setBuyNowItems(null);
+    } else {
+      setCartItems([]);
+    }
     setIsCheckoutOpen(false);
   };
 
-  const handleSubmitReview = (productId, newReview) => {
-    setProductReviews((prev) => ({
-      ...prev,
-      [productId]: [newReview, ...(prev[productId] || [])],
-    }));
+  const closeCheckout = () => {
+    setIsCheckoutOpen(false);
+    setBuyNowItems(null);
   };
 
   const totalCartCount = cartItems.reduce(
@@ -488,6 +489,9 @@ export default function App() {
           <Navbar
             cartCount={totalCartCount}
             onOpenCart={() => setIsCartOpen(true)}
+            wishlistCount={wishlist.length}
+            onOpenWishlist={() => setIsWishlistOpen(true)}
+            onOpenAccount={() => setIsAccountOpen(true)}
             selectedCategory={selectedCategory}
             setSelectedCategory={setSelectedCategory}
             searchQuery={searchQuery}
@@ -507,9 +511,12 @@ export default function App() {
 
           <CheckoutModal
             isOpen={isCheckoutOpen}
-            onClose={() => setIsCheckoutOpen(false)}
-            cartItems={cartItems}
-            totalPrice={cartItems.reduce((sum, item) => sum + Number(item.price || 0) * item.quantity, 0)}
+            onClose={closeCheckout}
+            cartItems={buyNowItems || cartItems}
+            totalPrice={(buyNowItems || cartItems).reduce(
+              (sum, item) => sum + Number(item.price || 0) * item.quantity,
+              0
+            )}
             onOrderSuccess={handleOrderSuccess}
           />
 
@@ -517,16 +524,30 @@ export default function App() {
             key={selectedProduct?.id || "closed"}
             product={selectedProduct}
             onClose={() => setSelectedProduct(null)}
-            onSelectProduct={(prod) => setSelectedProduct(prod)}
             onAddToCart={handleAddToCart}
             onDirectOrder={handleDirectOrder}
             onWhatsAppOrder={handleWhatsAppOrder}
-            reviews={
-              selectedProduct
-                ? productReviews[selectedProduct.id] || []
-                : []
-            }
-            onSubmitReview={handleSubmitReview}
+          />
+
+          <WishlistModal
+            isOpen={isWishlistOpen}
+            onClose={() => setIsWishlistOpen(false)}
+            items={wishlistProducts}
+            onRemove={toggleWishlist}
+            onAddToCart={handleAddToCart}
+            onBuyNow={handleDirectOrder}
+            onBrowse={() => {
+              setIsWishlistOpen(false);
+              document.getElementById("products")?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }}
+          />
+
+          <AccountModal
+            isOpen={isAccountOpen}
+            onClose={() => setIsAccountOpen(false)}
           />
 
           {/* =========================================
@@ -584,7 +605,7 @@ export default function App() {
 
                 {/* Small Description */}
                 <p className="mx-auto mt-2 max-w-[620px] text-[10px] font-medium leading-[1.6] text-[#8B702F] sm:text-xs lg:text-[13px]">
-                  চাল, ডাল, গাওয়া ঘি এবং সুন্দরবনের প্রাকৃতিক মধুসহ নিত্যপ্রয়োজনীয় অর্গানিক পণ্য
+                  খাঁটি চাল, তেল, ঘি, দুধ, মসলা ও দেশি দইসহ নিত্যপ্রয়োজনীয় প্রিমিয়াম পণ্য
                 </p>
 
                 <p className="mt-1 text-[10px] text-[#62543B] sm:text-xs">
@@ -622,6 +643,9 @@ export default function App() {
             searchQuery={searchQuery}
             onSelectProduct={(prod) => setSelectedProduct(prod)}
             onQuickAdd={handleAddToCart}
+            onBuyNow={handleDirectOrder}
+            wishlist={wishlist}
+            onToggleWishlist={toggleWishlist}
           />
 
           {/* Customer Reviews */}
