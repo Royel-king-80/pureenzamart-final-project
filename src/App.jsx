@@ -1,7 +1,7 @@
 
 import HomePage from "./HomePage";
-import AdminDashboard from "./Components/AdminDashboard";
 import AdminGate from "./Components/AdminGate";
+import AdminDashboard from "./Components/AdminDashboard";
 
 function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, "");

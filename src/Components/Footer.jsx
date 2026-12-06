@@ -1,3 +1,4 @@
+
 import {
   Leaf,
   MapPin,
@@ -28,7 +29,9 @@ const FooterLink = ({ item }) => (
 
 const FooterColumn = ({ title, links }) => (
   <div>
-    <h3 className="text-base font-bold text-[#103D29] sm:text-lg">{title}</h3>
+    <h3 className="text-base font-bold text-[#103D29] sm:text-lg">
+      {title}
+    </h3>
 
     <div className="mt-3 h-[3px] w-12 rounded-full bg-[#C49A50]" />
 
@@ -64,6 +67,9 @@ const Footer = () => {
     { name: "পেমেন্ট", href: "#contact" },
     { name: "WhatsApp-এ অর্ডার", href: WHATSAPP_URL, external: true },
     { name: "সরাসরি কল করুন", href: "tel:+8801711773290" },
+
+    // Private Admin Entry
+    { name: "সাইট তথ্য", href: "/admin" },
   ];
 
   return (
@@ -73,6 +79,7 @@ const Footer = () => {
     >
       <div className="mx-auto max-w-[1500px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.55fr_1fr_1fr_1fr] lg:gap-8">
+
           {/* Brand and Contact */}
           <div className="lg:pr-5">
             <a href="#home" className="inline-flex flex-col items-center">
@@ -99,6 +106,7 @@ const Footer = () => {
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E9D8B5] bg-[#FFF9EC]">
                   <MapPin size={17} className="text-[#98702F]" />
                 </span>
+
                 <span className="text-sm text-[#756C5B]">
                   বসুন্ধরা, ঢাকা, বাংলাদেশ
                 </span>
@@ -108,6 +116,7 @@ const Footer = () => {
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E9D8B5] bg-[#FFF9EC]">
                   <Phone size={17} className="text-[#98702F]" />
                 </span>
+
                 <a
                   href="tel:+8801711773290"
                   className="text-sm text-[#756C5B] hover:text-[#A47B32]"
@@ -120,6 +129,7 @@ const Footer = () => {
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E9D8B5] bg-[#FFF9EC]">
                   <MessageCircle size={17} className="text-[#98702F]" />
                 </span>
+
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
@@ -134,6 +144,7 @@ const Footer = () => {
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E9D8B5] bg-[#FFF9EC]">
                   <Mail size={17} className="text-[#98702F]" />
                 </span>
+
                 <a
                   href="mailto:info.pureenza@gmail.com"
                   className="break-all text-sm text-[#756C5B] hover:text-[#A47B32]"
@@ -144,13 +155,28 @@ const Footer = () => {
             </div>
           </div>
 
-          <FooterColumn title="তথ্য" links={informationLinks} />
-          <FooterColumn title="কেনাকাটা" links={shopLinks} />
-          <FooterColumn title="সহায়তা" links={supportLinks} />
+          {/* Information */}
+          <FooterColumn
+            title="তথ্য"
+            links={informationLinks}
+          />
+
+          {/* Shopping */}
+          <FooterColumn
+            title="কেনাকাটা"
+            links={shopLinks}
+          />
+
+          {/* Support */}
+          <FooterColumn
+            title="সহায়তা"
+            links={supportLinks}
+          />
         </div>
 
         <div className="my-9 h-px w-full bg-gradient-to-r from-transparent via-[#D5B36A] to-transparent" />
 
+        {/* Bottom Footer */}
         <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
           <p className="text-center text-xs text-[#756C5B] sm:text-sm">
             © {currentYear} Pure Enza Mart. সর্বস্বত্ব সংরক্ষিত।
@@ -174,6 +200,7 @@ const Footer = () => {
         </div>
       </div>
 
+      {/* Bottom Brand Line */}
       <div className="h-[7px] w-full border-t-2 border-[#D5A83E] bg-[#06452A]" />
     </footer>
   );
