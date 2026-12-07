@@ -16,42 +16,82 @@ export default function AdminGate({ children }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [authorized, setAuthorized] = useState(false);
 
   const login = async (e) => {
     e.preventDefault();
+
     setError("");
     setSuccess("");
     setLoading(true);
 
+    let user = null;
+
     try {
+      // Step 1: Firebase Login
       const credential = await signInWithEmailAndPassword(
         auth,
         ADMIN_EMAIL,
         password
       );
 
-      const token = await credential.user.getIdToken();
+      user = credential.user;
 
-      const res = await fetch(`${API_URL}/api/admin/check`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      // Step 2: Firebase Token
+      const token = await user.getIdToken(true);
 
-      const data = await res.json();
+      // Step 3: Backend Admin Verification
+      let response;
 
-      if (!res.ok || !data.success) {
-        await signOut(auth);
-        throw new Error("আপনার Admin অনুমতি নেই।");
+      try {
+        response = await fetch(`${API_URL}/api/admin/check`, {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+      } catch {
+        throw new Error(
+          "Backend Server-এর সাথে সংযোগ করা যাচ্ছে না।"
+        );
       }
 
-      return children;
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.success) {
+        await signOut(auth);
+        user = null;
+
+        throw new Error(
+          data.message || "আপনার Admin অনুমতি নেই।"
+        );
+      }
+
+      // Step 4: Login Success
+      setAuthorized(true);
+      setPassword("");
+
     } catch (err) {
-      setError(
-        err.message === "আপনার Admin অনুমতি নেই।"
-          ? err.message
-          : "ভুল Password অথবা Server সমস্যা হয়েছে।"
-      );
+      console.error("Admin Login Error:", err);
+
+      if (err.code === "auth/invalid-credential" ||
+          err.code === "auth/wrong-password" ||
+          err.code === "auth/user-not-found") {
+        setError("আপনার Password অথবা Admin Email সঠিক নয়।");
+      } else if (err.code === "auth/too-many-requests") {
+        setError("অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।");
+      } else if (err.code === "auth/network-request-failed") {
+        setError("Internet অথবা Firebase Connection পরীক্ষা করুন।");
+      } else {
+        setError(
+          err.message || "Login করা যায়নি। আবার চেষ্টা করুন।"
+        );
+      }
+
+      // Failed verification হলে Firebase session বন্ধ
+      if (user) {
+        await signOut(auth).catch(() => {});
+      }
     } finally {
       setLoading(false);
     }
@@ -64,31 +104,27 @@ export default function AdminGate({ children }) {
     try {
       await sendPasswordResetEmail(auth, ADMIN_EMAIL);
       setSuccess("Gmail-এ Password Reset Link পাঠানো হয়েছে।");
-    } catch {
+    } catch (err) {
+      console.error("Password Reset Error:", err);
       setError("Reset Email পাঠানো যায়নি। আবার চেষ্টা করুন।");
     }
   };
 
-  const [authorized, setAuthorized] = useState(false);
-
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    const result = await login(e);
-    if (result) setAuthorized(true);
-  };
-
-  if (authorized) return children;
+  if (authorized) {
+    return children;
+  }
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#103D29] p-4">
       <form
-        onSubmit={handleLogin}
+        onSubmit={login}
         className="w-full max-w-sm space-y-5 rounded-3xl bg-[#FFF9ED] p-8 shadow-2xl"
       >
         <div className="text-center">
           <h1 className="text-2xl font-bold text-[#103D29]">
             Pure Enza
           </h1>
+
           <p className="mt-1 text-sm text-[#A77B24]">
             ADMIN DASHBOARD
           </p>
@@ -101,6 +137,7 @@ export default function AdminGate({ children }) {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Enter Admin Password"
+          autoComplete="current-password"
           className="w-full rounded-xl border border-[#D9BC79] bg-white px-4 py-4 text-[#14261E] outline-none focus:ring-2 focus:ring-[#A77B24]"
         />
 
@@ -127,6 +164,7 @@ export default function AdminGate({ children }) {
         <button
           type="button"
           onClick={resetPassword}
+          disabled={loading}
           className="w-full text-center text-sm font-semibold text-[#A77B24] hover:underline"
         >
           Forgot Password?
