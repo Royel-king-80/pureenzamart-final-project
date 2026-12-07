@@ -6,13 +6,14 @@ import { auth } from "./firebaseAdmin.js";
 
 dotenv.config();
 
+
 const app = express();
 
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:3000",
-  "https://YOUR_FRONTEND_URL.com",
-  "https://www.YOUR_FRONTEND_URL.com",
+  "https://pureenza-81408.web.app",
+  "https://pureenza-81408.firebaseapp.com",
 ];
 
 app.use(
@@ -28,6 +29,7 @@ app.use(
     credentials: true,
   })
 );
+
 
 app.use(express.json({ limit: "5mb" }));
 
