@@ -52,7 +52,6 @@ import {
   Tooltip,
 } from "recharts";
 
-
 /* =========================================
    CONSTANTS
 ========================================= */
@@ -135,7 +134,6 @@ const menuItems = [
   { name: "সেটিংস", icon: Settings },
 ];
 
-
 /* =========================================
    HELPER FUNCTIONS
 ========================================= */
@@ -159,7 +157,6 @@ const getOrderId = (order) =>
   order?._id
     ? `#PE${String(order._id).slice(-6).toUpperCase()}`
     : "N/A";
-
 
 /* =========================================
    STAT CARD
@@ -194,21 +191,21 @@ function StatCard({ title, value, growth, icon: Icon, color }) {
   );
 }
 
-
 /* =========================================
    STATUS BADGE
 ========================================= */
 
 function StatusBadge({ status }) {
   return (
-    <span className={`inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold ${
-      STATUS_STYLES[status] || "bg-gray-100 text-gray-700"
-    }`}>
+    <span
+      className={`inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold ${
+        STATUS_STYLES[status] || "bg-gray-100 text-gray-700"
+      }`}
+    >
       {STATUS_LABELS[status] || status || "অজানা"}
     </span>
   );
 }
-
 
 /* =========================================
    ORDER DETAILS MODAL
@@ -271,7 +268,6 @@ function OrderDetailsModal({
         </div>
 
         <div className="space-y-5 p-5">
-
           {/* Customer Information */}
 
           <section className="rounded-2xl border border-[#eee1c9] bg-white p-4">
@@ -296,7 +292,8 @@ function OrderDetailsModal({
               </div>
             </div>
           </section>
-                    {/* Order Information */}
+
+          {/* Order Information */}
 
           <section className="rounded-2xl border border-[#eee1c9] bg-white p-4">
             <h3 className="mb-4 font-bold text-[#24432e]">
@@ -325,7 +322,6 @@ function OrderDetailsModal({
               </span>
             </div>
           </section>
-
 
           {/* Products */}
 
@@ -377,9 +373,7 @@ function OrderDetailsModal({
               </div>
             )}
           </section>
-
-
-          {/* Update Status */}
+                    {/* Update Status */}
 
           <section className="rounded-2xl border border-[#eee1c9] bg-white p-4">
             <h3 className="mb-3 font-bold text-[#24432e]">
@@ -414,7 +408,6 @@ function OrderDetailsModal({
               ))}
             </div>
           </section>
-
 
           {/* Status History */}
 
@@ -471,7 +464,6 @@ function OrderDetailsModal({
   );
 }
 
-
 /* =========================================
    ORDERS MANAGEMENT PAGE
 ========================================= */
@@ -508,7 +500,6 @@ function OrdersManagement({
 
   return (
     <div className="space-y-6 p-4 pb-24 sm:p-6 lg:p-8">
-
       <section className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-extrabold text-[#183d2a]">
@@ -532,7 +523,6 @@ function OrdersManagement({
           Refresh
         </button>
       </section>
-
 
       {/* Order Statistics */}
 
@@ -566,7 +556,6 @@ function OrdersManagement({
         </div>
       </section>
 
-
       {/* Search and Filter */}
 
       <section className="flex flex-col gap-3 rounded-2xl border border-[#eee1c9] bg-[#fffdf8] p-4 sm:flex-row">
@@ -596,13 +585,11 @@ function OrdersManagement({
         </select>
       </section>
 
-
       {error && (
         <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-semibold text-rose-700">
           {error}
         </div>
       )}
-
 
       {loading && orders.length === 0 && (
         <div className="flex min-h-[250px] items-center justify-center rounded-2xl border border-[#eee1c9] bg-[#fffdf8]">
@@ -614,7 +601,6 @@ function OrdersManagement({
           </div>
         </div>
       )}
-
 
       {(!loading || orders.length > 0) && (
         <section className="overflow-hidden rounded-2xl border border-[#eee1c9] bg-[#fffdf8] shadow-sm">
@@ -723,7 +709,6 @@ function OrdersManagement({
         </section>
       )}
 
-
       {selectedOrder && (
         <OrderDetailsModal
           order={
@@ -753,7 +738,6 @@ export default function AdminDashboard() {
 
   const [searchTerm, setSearchTerm] = useState("");
   const [logoutLoading, setLogoutLoading] = useState(false);
-
 
   /* =========================================
      WAIT FOR FIREBASE AUTH SESSION
@@ -790,9 +774,8 @@ export default function AdminDashboard() {
       });
     }
 
-    return await currentUser.getIdToken(true);
+    return await currentUser.getIdToken();
   };
-
 
   /* =========================================
      LOAD ORDERS FROM MONGODB
@@ -836,7 +819,6 @@ export default function AdminDashboard() {
       setOrdersLoading(false);
     }
   };
-
 
   /* =========================================
      UPDATE ORDER STATUS
@@ -900,7 +882,6 @@ export default function AdminDashboard() {
     }
   };
 
-
   /* =========================================
      LOAD ORDERS WHEN OPENING ORDER PAGE
   ========================================= */
@@ -911,7 +892,6 @@ export default function AdminDashboard() {
     }
   }, [activeMenu]);
 
-
   /* =========================================
      MENU HANDLER
   ========================================= */
@@ -920,7 +900,6 @@ export default function AdminDashboard() {
     setActiveMenu(menu);
     setSidebarOpen(false);
   };
-
 
   /* =========================================
      LOGOUT
@@ -932,7 +911,8 @@ export default function AdminDashboard() {
 
       await signOut(auth);
 
-      window.location.href = "/admin";
+      // Firebase session sign out হওয়ার পর Login Page-এ যাবে
+      window.location.replace("/admin");
 
     } catch (error) {
       console.error("Logout error:", error);
@@ -943,7 +923,6 @@ export default function AdminDashboard() {
     }
   };
 
-
   const isProductPage =
     activeMenu === "পণ্য ব্যবস্থাপনা";
 
@@ -952,7 +931,6 @@ export default function AdminDashboard() {
 
   const isCategoryPage =
     activeMenu === "ক্যাটাগরি ব্যবস্থাপনা";
-
 
   /* =========================================
      DASHBOARD UI
@@ -969,7 +947,6 @@ export default function AdminDashboard() {
           onClick={() => setSidebarOpen(false)}
         />
       )}
-
 
       <div className="flex min-h-screen">
 
@@ -1012,7 +989,6 @@ export default function AdminDashboard() {
             </button>
           </div>
 
-
           {/* Navigation */}
 
           <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
@@ -1045,38 +1021,39 @@ export default function AdminDashboard() {
             })}
           </nav>
 
-
           {/* Admin Profile */}
-
-          <div className="border-t border-white/10 p-5">
+                    <div className="border-t border-white/10 p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f1d48c] text-[#17432c]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f1d48c] text-[#17432c]">
                 <UserRound size={22} />
               </div>
 
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <p className="text-sm font-bold">প্রশাসক</p>
                 <p className="text-xs text-[#d9bd79]">
                   সুপার অ্যাডমিন
                 </p>
               </div>
-
-              <button
-                onClick={handleLogout}
-                disabled={logoutLoading}
-                title="Logout"
-                className="rounded-lg p-2 text-white/80 hover:bg-white/10"
-              >
-                {logoutLoading ? (
-                  <Loader2 size={19} className="animate-spin" />
-                ) : (
-                  <LogOut size={19} />
-                )}
-              </button>
             </div>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={logoutLoading}
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-bold text-white transition hover:bg-rose-600 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {logoutLoading ? (
+                <Loader2 size={19} className="animate-spin" />
+              ) : (
+                <LogOut size={19} />
+              )}
+
+              {logoutLoading ? "Logout হচ্ছে..." : "Logout"}
+            </button>
           </div>
         </aside>
-                {/* MAIN AREA */}
+
+        {/* MAIN AREA */}
 
         <main className="min-w-0 flex-1">
 
@@ -1132,7 +1109,6 @@ export default function AdminDashboard() {
             </div>
           </header>
 
-
           {/* PAGE CONTENT */}
 
           {isProductPage ? (
@@ -1185,7 +1161,6 @@ export default function AdminDashboard() {
                 </div>
               </section>
 
-
               {/* Stats */}
 
               <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -1219,7 +1194,6 @@ export default function AdminDashboard() {
                   color="bg-[#fff0d1] text-[#c18a18]"
                 />
               </section>
-
 
               {/* Sales Chart and Brand Card */}
 
@@ -1311,7 +1285,6 @@ export default function AdminDashboard() {
                     </ResponsiveContainer>
                   </div>
                 </div>
-
 
                 {/* Brand Card */}
 
@@ -1409,7 +1382,6 @@ export default function AdminDashboard() {
                   )}
                 </div>
 
-
                 {/* Best Selling Products */}
 
                 <div className="rounded-2xl border border-[#eee1c9] bg-[#fffdf8] p-4 shadow-sm sm:p-5">
@@ -1458,7 +1430,6 @@ export default function AdminDashboard() {
                 </div>
               </section>
 
-
               <footer className="pb-3 text-center text-xs text-[#998b72]">
                 © ২০২৬ পিউর এনজা মার্ট। সর্বস্বত্ব সংরক্ষিত।
               </footer>
@@ -1492,7 +1463,6 @@ export default function AdminDashboard() {
           )}
         </main>
       </div>
-
 
       {/* MOBILE BOTTOM NAVIGATION */}
 
