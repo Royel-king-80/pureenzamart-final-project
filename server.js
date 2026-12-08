@@ -12,8 +12,8 @@ const app = express();
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:3000",
+  "http://localhost:5174",
   "https://pureenza-81408.web.app",
-  "https://pureenza-81408.firebaseapp.com",
 ];
 
 app.use(
